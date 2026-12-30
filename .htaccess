@@ -1,0 +1,12 @@
+<FilesMatch "\.sql$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteBase sesuaikan dengan nama folder project
+    RewriteBase /lab10_php_oop/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [QSA,L]
+</IfModule>
